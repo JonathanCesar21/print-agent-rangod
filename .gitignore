@@ -1,5 +1,4 @@
-﻿# builds
-dist/
+﻿dist/
 build/
 out/
 *.exe
