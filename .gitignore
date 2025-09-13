@@ -1,0 +1,9 @@
+﻿# builds
+dist/
+build/
+out/
+*.exe
+*.msi
+*.dmg
+*.zip
+*.7z

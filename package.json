@@ -1,0 +1,48 @@
+{
+  "name": "rango-print-agent",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Agente local para impressao silenciosa do Rango",
+  "main": "main.js",
+  "author": "Sua Empresa",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "electron-updater": "^6.2.1",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "electron": "^31.3.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.seuapp.rango.printagent",
+    "productName": "Rango Print Agent v2",
+    "asar": true,
+    "files": ["main.js", "tray.png", "node_modules/**/*", "package.json"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "Rango-Print-Agent-${version}-Setup.${ext}",
+      "publisherName": ["SUA EMPRESA LTDA"]     
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://www.rangod.com.br/printagent/"
+      }
+    ]
+  }
+}
